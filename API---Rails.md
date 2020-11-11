@@ -83,4 +83,109 @@ Response
 
 `DELETE /movies/:imdb_id`
 
-`Status 204 No Content`
+    {
+     "code": 200,
+     "message": "has been removed"
+    }
+
+
+***
+
+
+## Lists
+
+**Get users list**
+
+`GET /list/users`
+
+Response
+
+    Status: 200 OK
+    
+    {
+      "email": "user@gmail.com",
+      "full_name": "name user",
+      "photo_path": "images/default-user-image.png",
+      "password_salt": "r2gSnTwShIzM",
+      "password_hash": ""5f4dcc3b5aa765d61d8327deb882cf99"
+    }
+
+**Create list**
+
+`POST /list`
+
+|     Name    |   Type  |  Description
+|-------------|---------|------------------
+|`name`       | `String`| Is the name of the list.  
+|`description`| `String`| A description for this list.
+|`public`     |`boolean`| When `true`, the list will be public and available for anyone to see. If it is `false` it will not be visible.
+
+
+    {
+      "name": "Mylist",
+      "description": "List",
+      "public": true
+    }
+
+Response
+
+    {
+      "name": "Mylist",
+      "description": "List",
+      "public": true
+    }
+    
+**Show list**
+
+`GET /list`
+
+Response
+
+    Status: 200 OK
+    
+    {
+      "email": "user@gmail.com",
+      "full_name": "name user",
+      "photo_path": "images/default-user-image.png",
+      "password_salt": "r2gSnTwShIzM",
+      "password_hash": ""5f4dcc3b5aa765d61d8327deb882cf99"
+    }
+
+**Update list**
+
+`PATCH /list`
+
+    {
+      "name": "Mylist",
+      "description": "List",
+      "public": true
+    }
+
+    {
+      "name": "Mylist",
+      "description": "Updated list",
+      "public": true
+    }
+
+Response
+
+
+    Status: 200 OK
+
+
+    {
+      "name": "Mylist",
+      "description": "Updated list",
+      "public": true
+    }
+
+**Delete list**
+
+`DELETE /list`
+
+Response
+
+    {
+      "code": 200,
+      "message": "has been removed"
+    }
